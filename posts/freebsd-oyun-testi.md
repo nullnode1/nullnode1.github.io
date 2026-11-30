@@ -90,8 +90,14 @@ export WINEDEBUG="-all"
 export WINEFSYNC=0
 export WINEESYNC=1
 
-/usr/local/wine-proton/bin-wow64/wine "$@"
-/usr/local/wine-proton/bin-wow64/wineserver -k 2>/dev/null
+#############################################################################
+
+# proton-10.0.4 sürümünde yol: `/usr/local/wine-proton/bin-wow64/wine` şeklindedir.
+
+#############################################################################
+
+/usr/local/wine-proton/bin/wine "$@"
+/usr/local/wine-proton/bin/wineserver -k 2>/dev/null
 pkill -9 -f "\.exe" 2>/dev/null
 ```
 
@@ -130,14 +136,20 @@ export WINEFSYNC=0
 export DXVK_STATE_CACHE=1
 export WINEDEBUG="-all"
 
+#############################################################################
+
+# proton-10.0.4 sürümünde yol: `/usr/local/wine-proton/bin-wow64/wine` şeklindedir.
+
+#############################################################################
+
 # Oyunun kendi klasörüne girip başlat (data dosyalarını sorunsuz bulması için)
 if [ -n "$1" ]; then
     cd "$(dirname "$1")" || exit 1
-    /usr/local/wine-proton/bin-wow64/wine "./$(basename "$1")"
+    /usr/local/wine-proton/bin/wine "./$(basename "$1")"
 fi
 
 # Oyun kapandıktan sonra arkaplan işlemlerini temizle
-/usr/local/wine-proton/bin-wow64/wineserver -k 2>/dev/null
+/usr/local/wine-proton/bin/wineserver -k 2>/dev/null
 pkill -9 -f "\.exe" 2>/dev/null
 ```
 
